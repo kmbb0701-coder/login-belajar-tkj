@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center h-screen bg-gradient-to-r from-blue-400 to-purple-500">
+
+  <div class="bg-white p-8 rounded-2xl shadow-lg w-80">
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-700">Login</h2>
+    
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="mb-4">
+        <input type="text" id="username" placeholder="Username" 
+          class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+      <div class="mb-4">
+        <input type="password" id="password" placeholder="Password" 
+          class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+      <button id="loginButton" type="submit" 
+        class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+        Login
+      </button>
+      <p id="errorMsg" class="text-red-500 text-sm mt-3 hidden"></p>
+    </form>
+  </div>
+
+  <script>
+    function showError(msg) {
+      const errorMsg = document.getElementById('errorMsg');
+      errorMsg.textContent = msg;
+      errorMsg.classList.remove('hidden');
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const loginButton = document.getElementById('loginButton');
+      const originalText = loginButton.innerHTML;
+
+      loginButton.innerHTML = 'Loading...';
+      loginButton.disabled = true;
+
+      setTimeout(() => {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        // Login sederhana: username=admin, password=1234
+        if (username === "admin" && password === "1234") {
+          setTimeout(() => {
+            // Redirect ke web quiz
+            window.location.href = "https://www.proprofs.com/quiz-school/id/story.php?title=soal-dasar-komputer";
+          }, 1000);
+        } else {
+          showError('Email/username atau password salah');
+          loginButton.innerHTML = originalText;
+          loginButton.disabled = false;
+        }
+      }, 2000);
+    }
+
+    // Efek animasi input
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = document.querySelectorAll('input');
+      inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+          input.parentElement.classList.add('scale-105');
+        });
+        input.addEventListener('blur', () => {
+          input.parentElement.classList.remove('scale-105');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
